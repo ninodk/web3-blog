@@ -3,8 +3,8 @@ dotenv.config();
 
 import { HardhatUserConfig } from "hardhat/config";
 import "@nomicfoundation/hardhat-toolbox";
-
 import { readFileSync } from "fs";
+
 const privateKey = readFileSync(".secret").toString();
 
 const projectId = process.env.INFURA_API_KEY;
