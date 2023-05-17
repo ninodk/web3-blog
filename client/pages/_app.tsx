@@ -63,11 +63,6 @@ function MyApp({ Component, pageProps }: AppProps) {
   const [ready, setReady] = useState(false);
 
   const { address, isConnecting, isConnected, isDisconnected } = useAccount();
-  // const account = useAccount({
-  //   onConnect({ address, connector, isReconnected }) {
-  //     console.log("Connected ", { address, connector, isReconnected });
-  //   },
-  // });
 
   useEffect(() => {
     setReady(true);
@@ -113,7 +108,9 @@ function MyApp({ Component, pageProps }: AppProps) {
                 }
               </div>
             </nav>
-            <div className={container}></div>
+            <div className={container}>
+              <Component {...pageProps}></Component>
+            </div>
           </div>
         </WagmiConfig>
       ) : null}
