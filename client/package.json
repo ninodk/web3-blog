@@ -9,9 +9,20 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@emotion/css": "^11.11.0",
+    "@openzeppelin/contracts": "^4.8.3",
+    "@web3modal/ethereum": "^2.4.1",
+    "@web3modal/react": "^2.4.1",
+    "axios": "^1.4.0",
+    "easymde": "^2.18.0",
+    "ipfs-http-client": "^60.0.0",
     "next": "13.4.2",
     "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "react-dom": "18.2.0",
+    "react-markdown": "^8.0.7",
+    "react-simplemde-editor": "^5.2.0",
+    "viem": "^0.3.28",
+    "wagmi": "^1.0.5"
   },
   "devDependencies": {
     "@ethersproject/abi": "^5.7.0",
