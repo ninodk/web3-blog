@@ -17,7 +17,7 @@ import { Web3Modal } from "@web3modal/react";
 import { useEffect, useState } from "react";
 // Wagmi
 import { configureChains, createConfig, WagmiConfig } from "wagmi";
-import { mainnet, polygon, polygonMumbai } from "wagmi/chains";
+import { hardhat, mainnet, polygon, polygonMumbai } from "wagmi/chains";
 import HomePage from ".";
 //  Hooks
 import { useAccount } from "wagmi";
@@ -34,6 +34,7 @@ import { ownerAddress } from "../config";
 // Markdown
 import "easymde/dist/easymde.min.css";
 import Image from "next/image";
+import Web3ModalButton from "../components/Web3Button";
 
 // 1. Get projectID
 //  at https://cloud.walletconnect.com
@@ -45,7 +46,7 @@ const projectId = process.env.INFURA_API_KEY;
 
 // 2. Configure wagmi client
 const { chains, publicClient } = configureChains(
-  [mainnet, polygon, polygonMumbai],
+  [mainnet, polygon, polygonMumbai, hardhat],
   [infuraProvider({ apiKey: projectId }), publicProvider()]
 );
 const wagmiConfig = createConfig({
@@ -94,7 +95,7 @@ function MyApp({ Component, pageProps }: AppProps) {
                   </div>
                 </Link>
                 <div className={web3modal}>
-                  <HomePage />
+                  <Web3ModalButton />
                 </div>
               </div>
               <div className={linkContainer}>
