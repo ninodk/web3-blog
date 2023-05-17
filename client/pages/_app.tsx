@@ -27,7 +27,6 @@ import { infuraProvider } from "wagmi/providers/infura";
 import { publicProvider } from "wagmi/providers/public";
 
 //Components
-import Profile from "./Profile";
 
 // Addresses
 import { ownerAddress } from "../config";
@@ -62,11 +61,12 @@ const ethereumClient = new EthereumClient(wagmiConfig, chains);
 function MyApp({ Component, pageProps }: AppProps) {
   const [ready, setReady] = useState(false);
 
-  const account = useAccount({
-    onConnect({ address, connector, isReconnected }) {
-      console.log("Connected ", { address, connector, isReconnected });
-    },
-  });
+  const { address, isConnecting, isConnected, isDisconnected } = useAccount();
+  // const account = useAccount({
+  //   onConnect({ address, connector, isReconnected }) {
+  //     console.log("Connected ", { address, connector, isReconnected });
+  //   },
+  // });
 
   useEffect(() => {
     setReady(true);
@@ -74,47 +74,48 @@ function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <>
-      <div>
-        <nav className={nav}>
-          <div className={header}>
-            <Link href="/">
-              <img src="/logo.svg" alt="React Logo" style={{ width: "50px" }} />
-            </Link>
-            <Link href="/">
-              <div className={titleContainer}>
-                <h2 className={title}>Full Stack</h2>
-                <p className={description}>WEB3</p>
-              </div>
-            </Link>
-            <div className={web3modal}>
-              {ready ? (
-                <WagmiConfig config={wagmiConfig}>
-                  <HomePage />
-                </WagmiConfig>
-              ) : null}
-              <Web3Modal
-                projectId={projectId}
-                ethereumClient={ethereumClient}
-              />
-            </div>
-          </div>
-          <div className={linkContainer}>
-            <Link href="/" className={link}>
-              Home
-            </Link>
-            {
-              /* if the signed in user is the contract owner, we */
-              /* show the nav link to create a new post */
-              account && account.address === ownerAddress && (
-                <Link href="/create-post" className={link}>
-                  Create Post
+      <Web3Modal projectId={projectId} ethereumClient={ethereumClient} />
+      {ready ? (
+        <WagmiConfig config={wagmiConfig}>
+          <div>
+            <nav className={nav}>
+              <div className={header}>
+                <Link href="/">
+                  <img
+                    src="/logo.svg"
+                    alt="React Logo"
+                    style={{ width: "50px" }}
+                  />
                 </Link>
-              )
-            }
+                <Link href="/">
+                  <div className={titleContainer}>
+                    <h2 className={title}>Full Stack</h2>
+                    <p className={description}>WEB3</p>
+                  </div>
+                </Link>
+                <div className={web3modal}>
+                  <HomePage />
+                </div>
+              </div>
+              <div className={linkContainer}>
+                <Link href="/" className={link}>
+                  Home
+                </Link>
+                {
+                  /* if the signed in user is the contract owner, we */
+                  /* show the nav link to create a new post */
+                  isConnected && address === ownerAddress && (
+                    <Link href="/create-post" className={link}>
+                      Create Post
+                    </Link>
+                  )
+                }
+              </div>
+            </nav>
+            <div className={container}></div>
           </div>
-        </nav>
-        <div className={container}></div>
-      </div>
+        </WagmiConfig>
+      ) : null}
     </>
   );
 }
