@@ -12,8 +12,9 @@ import BlogArtifact from "../artifacts/contracts/Blog.sol/Blog.json";
 import { useAccount } from "wagmi";
 import { GetServerSideProps } from "next";
 import { PublicClient, createPublicClient, getContract, http } from "viem";
-//import { client } from "../utility/client";
+import client from "../utility/client";
 import { Blog } from "../typechain-types";
+import { deployContract } from "viem/dist/types/actions/wallet/deployContract";
 // import the Blog Interface of the Smart Contract
 
 // Import API keys
@@ -77,22 +78,26 @@ const HomePage: React.FC = (props) => {
   );
 };
 export async function getServerSideProps() {
-  let provider;
-  if (process.env.ENVIRONMENT === "local") {
-    provider = new ethers.providers.JsonRpcProvider();
-  } else if (process.env.ENVIRONMENT === "testnet") {
-    provider = new ethers.providers.JsonRpcProvider(
-      "https://rpc-mumbai.matic.today"
-    );
-  } else {
-    provider = new ethers.providers.JsonRpcProvider("https://polygon-rpc.com/");
-  }
-  const contract = new ethers.Contract(
-    contractAddress,
-    BlogArtifact.abi,
-    provider
-  );
-  const data = await contract.fetchPosts();
+  // Option 1: using ethers provider
+  // let provider;
+  // if (process.env.ENVIRONMENT === "local") {
+  //   provider = new ethers.providers.JsonRpcProvider();
+  // } else if (process.env.ENVIRONMENT === "testnet") {
+  //   provider = new ethers.providers.JsonRpcProvider(
+  //     "https://rpc-mumbai.matic.today"
+  //   );
+  // } else {
+  //   provider = new ethers.providers.JsonRpcProvider("https://polygon-rpc.com/");
+  // }
+  // const contract = new ethers.Contract(contractAddress, Blog.abi, provider)
+  // const data = await contract.fetchPosts()
+
+  // Option 2: using view PublicClient
+  const data = await client.readContract({
+    address: contractAddress,
+    abi: BlogArtifact.abi,
+    functionName: "fetchPosts",
+  });
 
   return {
     props: {
