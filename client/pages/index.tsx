@@ -9,13 +9,11 @@ import { contractAddress, ownerAddress } from "../config";
 
 /* import Application Binary Interface (ABI) */
 import BlogArtifact from "../artifacts/contracts/Blog.sol/Blog.json";
+/* Wagmi imports */
 import { serialize, useAccount } from "wagmi";
-import { GetServerSideProps } from "next";
+
+/* Import viem client (ethers provider) */
 import publicClient from "../utility/client";
-import { Blog, Blog as BlogInterface } from "../typechain-types";
-import { deployContract } from "viem/dist/types/actions/wallet/deployContract";
-import BlogPost from "./BlogPost";
-// import the Blog Interface of the Smart Contract
 
 const HomePage: React.FC = (props) => {
   const { posts } = props;
