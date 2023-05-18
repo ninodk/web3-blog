@@ -13,7 +13,13 @@ import { Web3Modal } from "@web3modal/react";
 import { useEffect, useState } from "react";
 // Wagmi
 import { configureChains, createConfig, WagmiConfig } from "wagmi";
-import { hardhat, mainnet, polygon, polygonMumbai } from "wagmi/chains";
+import {
+  hardhat,
+  localhost,
+  mainnet,
+  polygon,
+  polygonMumbai,
+} from "wagmi/chains";
 
 //  Hooks
 import { useAccount } from "wagmi";
@@ -42,7 +48,7 @@ const projectId = process.env.INFURA_API_KEY;
 
 // 2. Configure wagmi client
 const { chains, publicClient } = configureChains(
-  [mainnet, polygon, polygonMumbai, hardhat],
+  [mainnet, polygon, polygonMumbai, hardhat, localhost],
   [infuraProvider({ apiKey: projectId }), publicProvider()]
 );
 const wagmiConfig = createConfig({
