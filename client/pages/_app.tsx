@@ -7,18 +7,14 @@ import { css } from "@emotion/css";
 import Link from "next/link";
 import type { AppProps } from "next/app";
 // Web3Modal
-import {
-  EthereumClient,
-  w3mConnectors,
-  w3mProvider,
-} from "@web3modal/ethereum";
+import { EthereumClient, w3mConnectors } from "@web3modal/ethereum";
 import { Web3Modal } from "@web3modal/react";
 // React
 import { useEffect, useState } from "react";
 // Wagmi
 import { configureChains, createConfig, WagmiConfig } from "wagmi";
 import { hardhat, mainnet, polygon, polygonMumbai } from "wagmi/chains";
-import HomePage from ".";
+
 //  Hooks
 import { useAccount } from "wagmi";
 
