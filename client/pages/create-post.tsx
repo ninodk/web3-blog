@@ -106,6 +106,7 @@ const CreatePost: React.FC = () => {
           account,
           chain: localhost,
         });
+        // optional - wait for the transaction to be confirmed before rerouting
         const hash = await walletClient.writeContract(request);
         console.log("hash: ", hash);
       } catch (e) {
