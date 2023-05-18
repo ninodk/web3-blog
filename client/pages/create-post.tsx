@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { css } from "@emotion/css";
 import { create as ipfsHttpClient } from "ipfs-http-client";
 
+// import IPFS Http Client
+import ipfsHttpclient from "../utility/ipfsHttpClient";
 /* import contract address and contract owner address */
 import { contractAddress } from "../config";
 
@@ -12,20 +14,6 @@ import { useAccount } from "wagmi";
 import { createWalletClient, custom } from "viem";
 import { localhost, mainnet } from "viem/chains";
 import publicClient from "../utility/client";
-
-/* define our IPFS endpoint */
-const projectId = process.env.INFURA_IPFS_PROJECT_ID;
-const projectSecret = process.env.INFURA_IPFS_PROJECT_SECRET;
-const projectIdAndSecret = `${projectId}:${projectSecret}`;
-const auth = `Basic ${Buffer.from(projectIdAndSecret).toString("base64")}`;
-const client = ipfsHttpClient({
-  host: "infura-ipfs.io",
-  port: 5001,
-  protocol: "https",
-  headers: {
-    authorization: auth,
-  },
-});
 
 /* configure the markdown editor to be client-side import */
 const SimpleMDE = dynamic(() => import("react-simplemde-editor"), {
@@ -79,7 +67,7 @@ const CreatePost: React.FC = () => {
     const data = JSON.stringify(post);
     try {
       // 2. Upload to IPFS
-      const added = await client.add(data);
+      const added = await ipfsHttpclient.add(data);
       const url = `https://web3-blog.infura-ipfs.io/ipfs/${added.path}`;
       return url;
     } catch (err) {
@@ -147,9 +135,9 @@ const CreatePost: React.FC = () => {
 
     try {
       // 2. exists, so upload to IPFS
-      const added = await client.add(uploadedFile);
+      const added = await ipfsHttpclient.add(uploadedFile);
       const url = `https://web3-blog.infura-ipfs.io/ipfs/${added.path}`;
-      client.pin.add(added.path).then((res) => {
+      ipfsHttpclient.pin.add(added.path).then((res) => {
         console.log(res);
         // Update current state with existing state
         //  '...state' will be the post title and content
