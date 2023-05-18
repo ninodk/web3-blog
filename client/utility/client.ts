@@ -18,4 +18,4 @@ if (process.env.ENVIRONMENT === "local") {
     transport: http(`https://polygon-mainnet.infura.io/v3/${projectId}`),
   });
 }
-export client;
+export default client;
