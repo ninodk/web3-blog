@@ -1,0 +1,29 @@
+specVersion: 0.0.5
+features:
+  - fullTextSearch
+  - ipfsOnEthereumContracts
+schema:
+  file: schema.graphql
+dataSources:
+  - kind: ethereum
+    name: Blog
+    network: mumbai
+    source:
+      address: "0xf0ac89d5A04F21e80b1476cc91De0a172d17f28B"
+      abi: Blog
+      startBlock: 35767590
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7
+      language: wasm/assemblyscript
+      entities:
+        - Post
+      abis:
+        - name: Blog
+          file: Blog/abis/Blog.json
+      eventHandlers:
+        - event: PostCreated(uint256,string,string)
+          handler: handlePostCreated
+        - event: PostUpdated(uint256,string,string,bool)
+          handler: handlePostUpdated
+      file: Blog/Blog.wasm

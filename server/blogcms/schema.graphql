@@ -1,3 +1,13 @@
+type _Schema_
+  @fulltext(
+    name: "postSearch" # name query
+    language: en
+    algorithm: rank
+    include: [
+      { entity: "Post", fields: [{ name: "title" }, { name: "postContent" }] }
+    ]
+  )
+
 # Data model
 type Post @entity {
   id: ID!
@@ -8,12 +18,3 @@ type Post @entity {
   createdAtTimestamp: BigInt!
   updatedAtTimestamp: BigInt!
 }
-type _Schema_
-  @fulltext(
-    name: "postSearch" # name query
-    language: en
-    algorithm: rank
-    include: [
-      { entity: "Post", fields: [{ name: "title" }, { name: "postContent" }] }
-    ]
-  )
