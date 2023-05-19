@@ -78,7 +78,7 @@ const Post: React.FC = ({
 };
 /* here we fetch the posts from the network */
 export const getStaticPaths: GetStaticPaths = async () => {
-  // Option 1:
+  // Option 1 - with ethers
   // let provider;
   // if (process.env.ENVIRONMENT === "local") {
   //   provider = new ethers.providers.JsonRpcProvider();
