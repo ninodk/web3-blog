@@ -32,7 +32,7 @@ export function handlePostCreated(event: PostCreatedEvent): void {
     }
   }
   post.createdAtTimestamp = event.block.timestamp;
-  // post.updatedAtTimestamp = event.block.timestamp;
+  post.updatedAtTimestamp = event.block.timestamp;
   // Saves to the node
   post.save();
 }
