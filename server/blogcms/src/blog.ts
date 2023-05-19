@@ -6,6 +6,7 @@ import { PostCreated, PostUpdated } from "../generated/schema";
 
 export function handlePostCreated(event: PostCreatedEvent): void {
   let post = new Post(event.params.id.toString());
+  post;
   let entity = new PostCreated(
     event.transaction.hash.concatI32(event.logIndex.toI32())
   );
