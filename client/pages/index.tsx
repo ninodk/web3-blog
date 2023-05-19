@@ -1,5 +1,5 @@
 import { css } from "@emotion/css";
-import { useCallback, useContext } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import { ethers } from "ethers";
@@ -16,8 +16,13 @@ import { deserialize, serialize, useAccount } from "wagmi";
 import publicClient from "../utility/client";
 import { GetServerSideProps } from "next";
 
+// Queries
+import { GET_POSTS } from "../graphql/posts";
+import { useQuery } from "urql";
+
 const HomePage: React.FC = (props) => {
   const { posts } = props;
+  const [blogPosts, setBlogPosts] = useState(null);
   const router = useRouter();
   const account = useAccount({
     onConnect({ address, connector, isReconnected }) {
@@ -28,9 +33,23 @@ const HomePage: React.FC = (props) => {
     },
   });
 
+  const [requestPosts, reexecuteQuery] = useQuery({
+    query: GET_POSTS,
+  });
+  const { data, fetching, error } = requestPosts;
+  //console.log("data from api: ", data);
+
+  useEffect(() => {
+    if (data?.posts) {
+      setBlogPosts(data.posts);
+    }
+  }, [data?.posts]);
+
   async function navigate() {
     router.push("/create-post");
   }
+  if (fetching) return <p>Loading...</p>;
+  if (error) return <p>Oh no ... {error.message}</p>;
   return (
     <div>
       <div className={postList}>
@@ -41,10 +60,10 @@ const HomePage: React.FC = (props) => {
            *   [1] name
            *   [2] hash of the content
            */
-          posts.map((post, index) => (
-            <Link href={`/post/${post[2]}`} key={index}>
+          data.posts.map((post) => (
+            <Link href={`/post/${post.contentHash}`} key={post.id}>
               <div className={linkStyle}>
-                <p className={postTitle}>{post[1]}</p>
+                <p className={postTitle}>{post.title}</p>
                 <div className={arrowContainer}>
                   <img
                     src="/right-arrow.svg"
