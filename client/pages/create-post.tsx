@@ -12,7 +12,7 @@ import { contractAddress } from "../config";
 import BlogArtifact from "../artifacts/contracts/Blog.sol/Blog.json";
 import { useAccount } from "wagmi";
 import { createWalletClient, custom } from "viem";
-import { localhost, mainnet } from "viem/chains";
+import { localhost, mainnet, polygonMumbai } from "viem/chains";
 import publicClient from "../utility/client";
 
 /* configure the markdown editor to be client-side import */
@@ -82,7 +82,7 @@ const CreatePost: React.FC = () => {
       });
       const walletClient = createWalletClient({
         account,
-        chain: localhost,
+        chain: polygonMumbai,
         transport: custom(window.ethereum),
       });
       try {
@@ -92,7 +92,7 @@ const CreatePost: React.FC = () => {
           functionName: "createPost",
           args: [post.title, hash],
           account,
-          chain: localhost,
+          chain: polygonMumbai,
         });
         // optional - wait for the transaction to be confirmed before rerouting
         const txHash = await walletClient.writeContract(request);

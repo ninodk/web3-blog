@@ -15,7 +15,7 @@ import { serialize, useAccount } from "wagmi";
 // import publicClient
 import publicClient from "../../utility/client";
 import { createWalletClient, custom } from "viem";
-import { localhost } from "viem/chains";
+import { localhost, polygonMumbai } from "viem/chains";
 
 const ipfsURI = "https://web3-blog.infura-ipfs.io/ipfs/";
 
@@ -125,7 +125,7 @@ const EditPost: React.FC = () => {
           functionName: "updatePost",
           args: [post.id, post.title, hash, true],
           account,
-          chain: localhost,
+          chain: polygonMumbai,
         });
         // optional - wait for the transaction to be confirmed before rerouting
         const txHash = await walletClient.writeContract(request);

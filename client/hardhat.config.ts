@@ -10,7 +10,6 @@ const privateKey = readFileSync(".secret").toString();
 const projectId = process.env.INFURA_API_KEY;
 
 const config: HardhatUserConfig = {
-  defaultNetwork: "hardhat",
   networks: {
     hardhat: {
       chainId: 1337,

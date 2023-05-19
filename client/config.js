@@ -1,4 +1,4 @@
 
-  export const contractAddress = "0x4ed7c70F96B99c776995fB64377f0d4aB3B0e1C1"
-  export const ownerAddress = "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  export const contractAddress = "0xf0ac89d5A04F21e80b1476cc91De0a172d17f28B"
+  export const ownerAddress = "0xe547f47f5F0C339339dAad251B3bAfa9bdd291c8"
   
