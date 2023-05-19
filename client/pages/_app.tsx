@@ -38,6 +38,17 @@ import "easymde/dist/easymde.min.css";
 import Image from "next/image";
 import Web3ModalButton from "../components/Web3Button";
 
+// URQL
+import { Client, Provider, cacheExchange, fetchExchange } from "urql";
+
+// Subgraph API URL
+const APIURL = "https://api.thegraph.com/subgraphs/name/ninodk/blogcmstwo";
+
+const urqlClient = new Client({
+  url: APIURL,
+  exchanges: [cacheExchange, fetchExchange],
+});
+
 // 1. Get projectID
 //  at https://cloud.walletconnect.com
 //  or at other RPCs like Infura
@@ -72,50 +83,52 @@ function MyApp({ Component, pageProps }: AppProps) {
 
   return (
     <>
-      <Web3Modal projectId={projectId} ethereumClient={ethereumClient} />
-      {ready ? (
-        <WagmiConfig config={wagmiConfig}>
-          <div>
-            <nav className={nav}>
-              <div className={header}>
-                <Link href="/">
-                  <img
-                    src="/logo.svg"
-                    alt="React Logo"
-                    style={{ width: "50px" }}
-                  />
-                </Link>
-                <Link href="/">
-                  <div className={titleContainer}>
-                    <h2 className={title}>Full Stack</h2>
-                    <p className={description}>WEB3</p>
+      <Provider value={urqlClient}>
+        <Web3Modal projectId={projectId} ethereumClient={ethereumClient} />
+        {ready ? (
+          <WagmiConfig config={wagmiConfig}>
+            <div>
+              <nav className={nav}>
+                <div className={header}>
+                  <Link href="/">
+                    <img
+                      src="/logo.svg"
+                      alt="React Logo"
+                      style={{ width: "50px" }}
+                    />
+                  </Link>
+                  <Link href="/">
+                    <div className={titleContainer}>
+                      <h2 className={title}>Full Stack</h2>
+                      <p className={description}>WEB3</p>
+                    </div>
+                  </Link>
+                  <div className={web3modal}>
+                    <Web3ModalButton />
                   </div>
-                </Link>
-                <div className={web3modal}>
-                  <Web3ModalButton />
                 </div>
+                <div className={linkContainer}>
+                  <Link href="/" className={link}>
+                    Home
+                  </Link>
+                  {
+                    /* if the signed in user is the contract owner, we */
+                    /* show the nav link to create a new post */
+                    isConnected && address === ownerAddress && (
+                      <Link href="/create-post" className={link}>
+                        Create Post
+                      </Link>
+                    )
+                  }
+                </div>
+              </nav>
+              <div className={container}>
+                <Component {...pageProps}></Component>
               </div>
-              <div className={linkContainer}>
-                <Link href="/" className={link}>
-                  Home
-                </Link>
-                {
-                  /* if the signed in user is the contract owner, we */
-                  /* show the nav link to create a new post */
-                  isConnected && address === ownerAddress && (
-                    <Link href="/create-post" className={link}>
-                      Create Post
-                    </Link>
-                  )
-                }
-              </div>
-            </nav>
-            <div className={container}>
-              <Component {...pageProps}></Component>
             </div>
-          </div>
-        </WagmiConfig>
-      ) : null}
+          </WagmiConfig>
+        ) : null}
+      </Provider>
     </>
   );
 }
