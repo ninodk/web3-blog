@@ -10,14 +10,15 @@ import { contractAddress, ownerAddress } from "../config";
 /* import Application Binary Interface (ABI) */
 import BlogArtifact from "../artifacts/contracts/Blog.sol/Blog.json";
 /* Wagmi imports */
-import { serialize, useAccount } from "wagmi";
+import { deserialize, serialize, useAccount } from "wagmi";
 
 /* Import viem client (ethers provider) */
 import publicClient from "../utility/client";
+import { GetServerSideProps } from "next";
 
 const HomePage: React.FC = (props) => {
   const { posts } = props;
-
+  const router = useRouter();
   const account = useAccount({
     onConnect({ address, connector, isReconnected }) {
       console.log("Connected", { address, connector, isReconnected });
@@ -26,9 +27,7 @@ const HomePage: React.FC = (props) => {
       console.log("Disconnected");
     },
   });
-  console.log(account);
 
-  const router = useRouter();
   async function navigate() {
     router.push("/create-post");
   }
@@ -71,8 +70,8 @@ const HomePage: React.FC = (props) => {
     </div>
   );
 };
-export async function getServerSideProps() {
-  // Option 1: using ethers provider
+export const getServerSideProps: GetServerSideProps = async () => {
+  // option 1 - with ethers
   //  returns
   // [
   //   [
@@ -90,7 +89,7 @@ export async function getServerSideProps() {
   //   [
   //     { type: 'BigNumber', hex: '0x01' },
   //     'Koncept3',
-  //     'https://web3-blog.infura-ipfs.io/ipfs/QmP1hQnnRRifjV2C2urMsg9LerjpUrBH8J8hehq1q4eWmF',
+  //     'QmP1hQnnRRifjV2C2urMsg9LerjpUrBH8J8hehq1q4eWmF',
   //     true
   //   ]
   // ]
@@ -111,7 +110,7 @@ export async function getServerSideProps() {
   // );
   // const data = await contract.fetchPosts();
 
-  // Option 2: using view PublicClient
+  // option 2: - with viem
   //  returns
   // data:  [
   //   {
@@ -126,22 +125,26 @@ export async function getServerSideProps() {
     abi: BlogArtifact.abi,
     functionName: "fetchPosts",
   });
-  console.log(data);
 
   const convertedData = data.map((obj) => [
-    serialize(obj.id), //Converting big int to string
+    obj.id.toString(), //Converting big int to string
     obj.title,
     obj.content,
-    obj.published,
+    obj.published.toString(),
   ]);
-  console.log(convertedData);
+
+  try {
+    JSON.parse(JSON.stringify(convertedData));
+  } catch (e) {
+    console.log("error ", e);
+  }
 
   return {
     props: {
       posts: JSON.parse(JSON.stringify(convertedData)),
     },
   };
-}
+};
 const arrowContainer = css`
   display: flex;
   flex: 1;
