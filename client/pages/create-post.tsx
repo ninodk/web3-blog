@@ -82,7 +82,7 @@ const CreatePost: React.FC = () => {
       });
       const walletClient = createWalletClient({
         account,
-        chain: mainnet,
+        chain: localhost,
         transport: custom(window.ethereum),
       });
       try {
