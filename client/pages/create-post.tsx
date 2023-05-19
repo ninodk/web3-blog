@@ -55,8 +55,8 @@ const CreatePost: React.FC = () => {
   async function createNewPost() {
     /* saves post to ipfs then anchors to smart contract */
     if (!title || !content) return;
-    const url = await savePostToIpfs();
-    await savePost(url);
+    const hash = await savePostToIpfs();
+    await savePost(hash);
     router.push(`/`);
   }
 
@@ -64,18 +64,18 @@ const CreatePost: React.FC = () => {
   async function savePostToIpfs() {
     /* save post metadata to ipfs */
     // 1. Takes the content we have in our local state and turn it into JSON
-    const data = JSON.stringify(post);
     try {
       // 2. Upload to IPFS
-      const added = await ipfsHttpclient.add(data);
-      const url = `https://web3-blog.infura-ipfs.io/ipfs/${added.path}`;
-      return url;
+      const added = await ipfsHttpclient.add(JSON.stringify(post));
+      return added.path;
     } catch (err) {
       console.log("error uploading post: ", err);
     }
   }
   // Function to talk to our smart contract
-  async function savePost(url) {
+  async function savePost(hash) {
+    /* anchor post to smart contract */
+    // option 1 - with Viem
     if (account.isConnected) {
       const [account] = await window.ethereum.request({
         method: "eth_requestAccounts",
@@ -90,18 +90,18 @@ const CreatePost: React.FC = () => {
           address: contractAddress,
           abi: BlogArtifact.abi,
           functionName: "createPost",
-          args: [post.title, url],
+          args: [post.title, hash],
           account,
           chain: localhost,
         });
         // optional - wait for the transaction to be confirmed before rerouting
-        const hash = await walletClient.writeContract(request);
-        console.log("hash: ", hash);
+        const txHash = await walletClient.writeContract(request);
+        console.log("txHash: ", txHash);
       } catch (e) {
         console.log("Error: ", e);
       }
     }
-    /* anchor post to smart contract */
+    // option 2 - with ethers
     // if (typeof window.ethereum !== "undefined") {
     //   const provider = new ethers.providers.Web3Provider(window.ethereum);
     //   const signer = provider.getSigner();
@@ -136,14 +136,12 @@ const CreatePost: React.FC = () => {
     try {
       // 2. exists, so upload to IPFS
       const added = await ipfsHttpclient.add(uploadedFile);
-      const url = `https://web3-blog.infura-ipfs.io/ipfs/${added.path}`;
       ipfsHttpclient.pin.add(added.path).then((res) => {
-        console.log(res);
         // Update current state with existing state
         //  '...state' will be the post title and content
         setPost((state) => ({ ...state, coverImage: added.path }));
-        // Set the image locally to render it and see what it looks like
 
+        // Set the image locally to render it and see what it looks like
         setImage(uploadedFile);
       });
     } catch (e) {
